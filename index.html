@@ -145,7 +145,9 @@ body.lock{overflow:hidden}
 .row svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:3px}
 .row strong{display:block;font-weight:500;color:var(--ink)}
 .row span{color:var(--soft)}
-.gmap{display:block;width:100%;height:200px;border:0;border-radius:14px;margin-top:22px;background:var(--sand)}
+.info-grid .card{display:flex;flex-direction:column}
+.info-grid .card .row:last-of-type{margin-bottom:24px}
+.gmap{display:block;width:100%;height:220px;border:0;border-radius:14px;margin-top:auto;background:var(--sand)}
 .pont{display:block;margin-top:6px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;line-height:1.4;color:var(--goldD)}
 .cacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.cacts .btn{flex:1 1 140px;padding:12px 18px}
 .map{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card);min-height:300px}
@@ -324,8 +326,8 @@ const q = encodeURIComponent(END), q2 = encodeURIComponent(END2);
 const MS = "https://www.google.com/maps/search/?api=1&query=", MD = "https://www.google.com/maps/dir/?api=1&destination=";
 $("loc1").href = MS + q; $("rota1").href = MD + q;
 $("loc2").href = MS + q2; $("rota2").href = MD + q2;
-$("map1").src = "https://www.google.com/maps?q=" + q + "&output=embed";
-$("map2").src = "https://www.google.com/maps?q=" + q2 + "&output=embed";
+$("map1").src = "https://www.google.com/maps?q=" + q + "&z=16&output=embed";
+$("map2").src = "https://www.google.com/maps?q=" + q2 + "&z=16&output=embed";
 
 /* linha do tempo */
 const ic = {
