@@ -76,10 +76,8 @@ section{padding:clamp(72px,11vw,120px) 0}
 .intro h1{font-size:clamp(46px,11vw,86px);font-weight:400;margin:6px 0 30px}.intro h1 i{color:var(--gold);font-weight:400}
 .intro-k{margin:18px 0 0;color:var(--soft);font-size:15px}.intro-s{margin:16px 0 0;color:var(--soft);font-size:14px}
 body.lock{overflow:hidden}
-.player{position:fixed;left:16px;bottom:76px;z-index:9;width:240px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.15);transition:transform .4s,opacity .4s}
-.player.min{transform:translateX(calc(-100% - 30px));opacity:0;pointer-events:none}
-.player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.player a{display:block;padding:8px 12px;font-size:12px;color:var(--soft)}
+.player{position:fixed;left:0;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden}
+.music.on svg{animation:nb 1.2s ease-in-out infinite}
 </style>
 <header class="hero" id="inicio">
   <svg class="leaf l1" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 10c80 40 150 110 200 210s120 150 180 170"/><g id="lf"><path d="M70 45c-5-30 15-45 30-50-2 25-12 42-30 50z"/><path d="M70 45c-30 0-45-15-50-30 25 2 42 12 50 30z"/><path d="M130 100c-2-32 20-48 36-52-3 27-15 44-36 52z"/><path d="M130 100c-32 4-50-12-56-28 27 0 46 9 56 28z"/><path d="M185 170c0-34 24-50 40-54-4 29-17 46-40 54z"/><path d="M185 170c-34 6-52-10-60-27 28-1 48 8 60 27z"/><path d="M240 260c2-34 27-48 43-51-6 29-20 45-43 51z"/><path d="M240 260c-33 10-53-4-62-21 28-3 49 4 62 21z"/><path d="M310 340c5-30 28-42 42-44-7 26-21 40-42 44z"/><path d="M310 340c-30 12-50 0-60-15 26-5 46 1 60 15z"/></g><circle cx="98" cy="62" r="3" fill="currentColor"/><circle cx="222" cy="206" r="3" fill="currentColor"/><circle cx="168" cy="128" r="2" fill="currentColor"/></svg>
@@ -90,9 +88,9 @@ body.lock{overflow:hidden}
     <p class="sub in d2">Com alegria convidamos você para celebrar um dos momentos mais especiais de nossas vidas.</p>
     <div class="facts in d3">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>20 de Janeiro de 2027</div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>15h00</div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span class="place">Cartório de Registro Civil<small>Vitória da Conquista – Bahia</small></span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 3h8l-1 6a3 3 0 0 1-6 0zM12 12v8M8.5 20.5h7"/></svg><span class="place">Recepção às 18h00<small>Condomínio Candeias Flowers</small></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>15h30</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span class="place">Salão do Cartório de Registro Civil<small>Vitória da Conquista – Bahia</small></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 3h8l-1 6a3 3 0 0 1-6 0zM12 12v8M8.5 20.5h7"/></svg><span class="place">Recepção às 18h00<small>Salão de eventos · Candeias Flowers</small></span></div>
     </div>
     <div class="count in d4" id="count" aria-live="off">
       <div><b id="cd">--</b><span>dias</span></div>
@@ -148,6 +146,7 @@ body.lock{overflow:hidden}
 .row strong{display:block;font-weight:500;color:var(--ink)}
 .row span{color:var(--soft)}
 .gmap{display:block;width:100%;height:200px;border:0;border-radius:14px;margin-top:22px;background:var(--sand)}
+.pont{display:block;margin-top:6px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;line-height:1.4;color:var(--goldD)}
 .cacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.cacts .btn{flex:1 1 140px;padding:12px 18px}
 .map{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card);min-height:300px}
 .map svg.m{position:absolute;inset:0;width:100%;height:100%}
@@ -167,15 +166,15 @@ body.lock{overflow:hidden}
     <div class="info-grid">
       <div class="card rv">
         <h3>Cerimônia civil</h3>
-        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><strong>Quarta-feira, 20 de Janeiro de 2027</strong><span>às 15h00 — sugerimos chegar com alguns minutos de antecedência</span></div></div>
-        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><strong>Cartório de Registro Civil</strong><span>Rua Góes de Calmon, 160 · Centro<br>Vitória da Conquista – Bahia</span></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><strong>Quarta-feira, 20 de Janeiro de 2027</strong><span>às 15h30</span><em class="pont">Pedimos a gentileza da pontualidade: a cerimônia começará no horário marcado.</em></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><strong>Salão do Cartório de Registro Civil</strong><span>Rua Góes de Calmon, 160 · Centro<br>Vitória da Conquista – Bahia</span></div></div>
         <iframe class="gmap" id="map1" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <div class="cacts"><a class="btn" id="loc1" target="_blank" rel="noopener">Ver localização</a><a class="btn ghost" id="rota1" target="_blank" rel="noopener">Abrir rota</a></div>
       </div>
       <div class="card rv">
         <h3>Recepção</h3>
         <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><strong>Quarta-feira, 20 de Janeiro de 2027</strong><span>às 18h00</span></div></div>
-        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><strong>Condomínio Candeias Flowers</strong><span>nº 185 · Universidade<br>Vitória da Conquista – Bahia</span></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><strong>Salão de eventos do Condomínio Candeias Flowers</strong><span>nº 185 · Universidade<br>Vitória da Conquista – Bahia</span></div></div>
         <iframe class="gmap" id="map2" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <div class="cacts"><a class="btn" id="loc2" target="_blank" rel="noopener">Ver localização</a><a class="btn ghost" id="rota2" target="_blank" rel="noopener">Abrir rota</a></div>
       </div>
@@ -304,8 +303,8 @@ footer .heart{color:var(--gold)}
   20 de Janeiro de 2027 · Vitória da Conquista – BA<br>
   Feito com amor <span class="heart">♥</span>
 </footer>
-<div class="player min" id="player"><div id="yt"></div><a href="https://open.spotify.com/search/Sei%20Nando%20Reis" target="_blank" rel="noopener">Não está tocando? Ouvir no Spotify</a></div>
-<button class="music" id="musica" type="button" aria-expanded="false" aria-controls="player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Nossa música<small>Sei · Nando Reis</small></span></button>
+<div class="player" id="player" aria-hidden="true"><div id="yt"></div></div><a href="https://open.spotify.com/search/Sei%20Nando%20Reis" target="_blank" rel="noopener">Não está tocando? Ouvir no Spotify</a></div>
+<button class="music" id="musica" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span><b id="mEst" style="font-weight:400">Nossa música</b><small>Sei · Nando Reis</small></span></button>
 <style>.music{font:inherit;cursor:pointer;position:fixed;left:16px;bottom:16px;z-index:8;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px 8px 12px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);color:var(--oliveD);text-decoration:none;font-size:14px;line-height:1.2;box-shadow:0 6px 18px rgba(0,0,0,.08)}.music svg{width:22px;height:22px;color:var(--gold);animation:bob 2.4s ease-in-out infinite}.music small{display:block;color:var(--soft);font-size:12px}.music:hover{border-color:var(--gold)}</style>
 <div class="toast" id="toast" role="status"></div>
 
@@ -316,7 +315,7 @@ footer .heart{color:var(--gold)}
    só números, com DDI e DDD. Ex.: "5577999998888".
    Se ficar vazio, o convidado escolhe o contato ao abrir o WhatsApp. */
 const WHATSAPP = "";
-const ALVO = new Date("2027-01-20T15:00:00-03:00").getTime();
+const ALVO = new Date("2027-01-20T15:30:00-03:00").getTime();
 const END = "Cartório de Registro Civil, Rua Góes de Calmon, 160 - Centro, Vitória da Conquista - BA";
 const END2 = "Condomínio Candeias Flowers, 185 - Universidade, Vitória da Conquista - BA";
 
@@ -367,25 +366,41 @@ async function copiar(txt, ok){
   try{ await navigator.clipboard.writeText(txt); toast(ok); }
   catch(e){ toast("Não foi possível copiar automaticamente"); }
 }
-$("share").addEventListener("click", () => copiar("Cerimônia — 20/01/2027, 15h\n" + END + "\n" + MS + q + "\n\nRecepção — 18h\n" + END2 + "\n" + MS + q2, "Endereços copiados — é só colar no WhatsApp"));
+$("share").addEventListener("click", () => copiar("Cerimônia — 20/01/2027, 15h30\n" + END + "\n" + MS + q + "\n\nRecepção — 18h\n" + END2 + "\n" + MS + q2, "Endereços copiados — é só colar no WhatsApp"));
 
-/* abertura + música */
+/* abertura + música (só o áudio; o vídeo fica escondido) */
 const VIDEO = "2qSVYKWBNPk";
-let tocando = false;
-function carregarMusica(){
-  if(tocando) return; tocando = true;
-  const f = document.createElement("iframe");
-  f.src = "https://www.youtube-nocookie.com/embed/" + VIDEO + "?autoplay=1&playsinline=1&rel=0&loop=1&playlist=" + VIDEO;
-  f.title = "Sei — Nando Reis"; f.allow = "autoplay; encrypted-media; picture-in-picture";
-  $("yt").appendChild(f);
+const SPOTIFY = "https://open.spotify.com/search/Sei%20Nando%20Reis";
+let yt = null, pronto = false, querTocar = false;
+window.onYouTubeIframeAPIReady = () => {
+  yt = new YT.Player("yt", {
+    host: "https://www.youtube-nocookie.com", videoId: VIDEO, width: 200, height: 200,
+    playerVars: { playsinline: 1, rel: 0, controls: 0, loop: 1, playlist: VIDEO },
+    events: {
+      onReady: () => { pronto = true; yt.setVolume(70); if (querTocar) yt.playVideo(); },
+      onStateChange: e => estado(e.data === 1),
+      onError: () => falhou()
+    }
+  });
+};
+const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+function estado(tocando){
+  $("musica").classList.toggle("on", tocando);
+  $("musica").setAttribute("aria-pressed", tocando);
+  $("mEst").textContent = tocando ? "Tocando · toque para pausar" : "Nossa música · toque para ouvir";
 }
-function mostrarPlayer(v){ $("player").classList.toggle("min", !v); $("musica").setAttribute("aria-expanded", v); }
+let erro = false;
+function falhou(){ erro = true; $("mEst").textContent = "Ouvir no Spotify"; }
+function tocar(){ querTocar = true; if (pronto) yt.playVideo(); }
 $("abrir").addEventListener("click", () => {
-  carregarMusica();
+  tocar();
   $("intro").classList.add("off"); document.body.classList.remove("lock");
-  mostrarPlayer(true); setTimeout(() => mostrarPlayer(false), 6000);
 });
-$("musica").addEventListener("click", () => { carregarMusica(); mostrarPlayer($("player").classList.contains("min")); });
+$("musica").addEventListener("click", () => {
+  if (erro) { window.open(SPOTIFY, "_blank", "noopener"); return; }
+  if (!pronto) { tocar(); return; }
+  yt.getPlayerState() === 1 ? yt.pauseVideo() : yt.playVideo();
+});
 
 /* RSVP */
 let vai = null;
@@ -400,7 +415,7 @@ $("qtd").addEventListener("change", () => $("nomesBox").classList.toggle("hide",
 
 let texto = "";
 function montar(d){
-  const l = ["💌 *Confirmação de presença*", "Casamento Larissa & Jéssica — 20/01/2027, 15h", "",
+  const l = ["💌 *Confirmação de presença*", "Casamento Larissa & Jéssica — 20/01/2027, 15h30", "",
     "*Nome:* " + d.nome, "*Telefone:* " + d.tel,
     "*Resposta:* " + (d.vai==="sim" ? "Sim, estarei presente ✅" : "Infelizmente não poderei comparecer")];
   if(d.vai==="sim"){
