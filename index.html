@@ -221,19 +221,22 @@ textarea{min-height:110px;resize:vertical}
     <svg class="orn rv" viewBox="0 0 150 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 9h58M92 9h58"/><path d="M75 15s-9-5-9-10a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 5-9 10-9 10z" fill="currentColor" stroke="none"/></svg>
     <p class="lead rv">Pedimos a gentileza de confirmar sua presença para nos ajudar na organização deste momento tão especial.</p>
 
-    <form class="form rv" id="f" novalidate>
+    <form class="form rv" id="f" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="rsvp">
+      <input type="hidden" name="presenca" id="presenca">
+      <p class="hide"><label>Não preencha: <input name="bot-field"></label></p>
       <p class="q">Você poderá comparecer?</p>
       <div class="choice" role="group" aria-label="Você poderá comparecer?">
         <button type="button" data-v="sim" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sim, estarei presente</button>
         <button type="button" data-v="nao" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Infelizmente não poderei comparecer</button>
       </div>
-      <div class="fld"><label for="nome">Nome completo</label><input id="nome" autocomplete="name" required></div>
-      <div class="fld"><label for="tel">Telefone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(77) 9 0000-0000" required></div>
+      <div class="fld"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" required></div>
+      <div class="fld"><label for="tel">Telefone</label><input id="tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(77) 9 0000-0000" required></div>
       <div class="two" id="acompBox">
-        <div class="fld"><label for="qtd">Quantidade de acompanhantes</label><select id="qtd"><option value="0">Nenhum</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
-        <div class="fld hide" id="nomesBox"><label for="nomes">Nome dos acompanhantes</label><input id="nomes" placeholder="Separe por vírgula"></div>
+        <div class="fld"><label for="qtd">Quantidade de acompanhantes</label><select id="qtd" name="acompanhantes"><option value="0">Nenhum</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div class="fld hide" id="nomesBox"><label for="nomes">Nome dos acompanhantes</label><input id="nomes" name="nomes_acompanhantes" placeholder="Separe por vírgula"></div>
       </div>
-      <div class="fld"><label for="msg">Mensagem para as noivas <em>(opcional)</em></label><textarea id="msg" maxlength="600"></textarea></div>
+      <div class="fld"><label for="msg">Mensagem para as noivas <em>(opcional)</em></label><textarea id="msg" name="mensagem" maxlength="600"></textarea></div>
       <p class="err" id="err" role="alert"></p>
       <button class="btn" type="submit">Enviar confirmação</button>
     </form>
@@ -389,6 +392,7 @@ let vai = null;
 const btns = document.querySelectorAll(".choice button");
 btns.forEach(b => b.addEventListener("click", () => {
   vai = b.dataset.v;
+  $("presenca").value = vai === "sim" ? "Sim, estarei presente" : "Não poderei comparecer";
   btns.forEach(x => x.setAttribute("aria-pressed", x===b));
   $("acompBox").classList.toggle("hide", vai==="nao");
   $("err").textContent = "";
@@ -410,8 +414,8 @@ function montar(d){
 function mostrarFeito(d){
   texto = montar(d);
   $("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
-  if(d.vai==="sim"){ $("dT").textContent="Obrigado pela confirmação!"; $("dP").textContent="Estamos felizes em compartilhar este momento com você. Toque abaixo para enviar sua resposta às noivas pelo WhatsApp."; }
-  else { $("dT").textContent="Obrigada por nos avisar"; $("dP").textContent="Sentiremos sua falta e agradecemos o carinho. Toque abaixo para enviar sua resposta às noivas pelo WhatsApp."; }
+  if(d.vai==="sim"){ $("dT").textContent="Obrigado pela confirmação!"; $("dP").textContent="Sua resposta foi registrada. Estamos felizes em compartilhar este momento com você! Se quiser, envie também uma mensagem pelo WhatsApp."; }
+  else { $("dT").textContent="Obrigada por nos avisar"; $("dP").textContent="Sua resposta foi registrada. Sentiremos sua falta e agradecemos o carinho. Se quiser, envie também uma mensagem pelo WhatsApp."; }
   $("f").classList.add("hide"); $("done").classList.remove("hide");
 }
 $("f").addEventListener("submit", e => {
@@ -425,7 +429,13 @@ $("f").addEventListener("submit", e => {
   $("err").textContent = erro;
   if(erro) return;
   try{ localStorage.setItem("rsvp-lj", JSON.stringify(d)); }catch(_){}
-  mostrarFeito(d);
+  const btn = $("f").querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = "Enviando…";
+  const dados = new URLSearchParams(new FormData($("f")));
+  if (vai === "nao") { dados.set("acompanhantes", "0"); dados.set("nomes_acompanhantes", ""); }
+  fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: dados.toString() })
+    .then(r => { if (!r.ok) throw 0; })
+    .catch(() => toast("Não conseguimos salvar agora — envie também pelo WhatsApp"))
+    .finally(() => { btn.disabled = false; btn.textContent = "Enviar confirmação"; mostrarFeito(d); });
   $("rsvp").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
 });
 $("copy").addEventListener("click", () => copiar(texto, "Mensagem copiada"));
