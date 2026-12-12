@@ -57,4 +57,4 @@ No repositório, vá em **Settings → Pages**, escolha a branch `main`, pasta `
 ## Observações
 
 - Os navegadores não deixam a música começar sozinha. Ela começa quando o convidado toca em "Abrir convite". No iPhone, às vezes é preciso apertar o play no tocador que aparece no canto.
-- Se o YouTube não deixar o vídeo tocar dentro de outros sites, o tocador mostra o link "Ouvir no Spotify". Para trocar o vídeo, altere `const VIDEO = "2qSVYKWBNPk";`.
+- Se o YouTube não deixar o vídeo tocar dentro de outros sites, o tocador mostra o link "Ouvir no Spotify". Para trocar o vídeo, altere `const VIDEO = "aWVGIlaohKM";`.
